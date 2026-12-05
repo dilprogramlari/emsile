@@ -635,7 +635,7 @@ function sayfaDaha() {
 let kurIstemi = null;
 const kurulu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); kurIstemi = e; if (location.hash.startsWith("#/daha")) sayfaDaha(); });
-const SES_ONBELLEK = "emsile-ses-1";
+const SES_ONBELLEK = "emsile-ses-2";
 async function sesDurumu() {
   if (!("caches" in window) || !location.protocol.startsWith("http")) return null;
   const c = await caches.open(SES_ONBELLEK); const k = await c.keys();
