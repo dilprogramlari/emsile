@@ -601,6 +601,7 @@ function sayfaNasil() {
   <p><b>Sınavlar:</b> 15. ders (1. sınav), 35. ders (2. sınav) ve 40. ders (büyük sınav). 'Sınav' sekmesinde istediğiniz zaman kendi sınavınızı kurabilirsiniz.</p></div>
   <div class="kart kucuk soluk">Sesler, Arapça telaffuz örneği olarak bilgisayar sesiyle üretilmiştir; doğru telaffuz için bir hocadan dinlemeyi de ihmal etmeyin. Bütün çekimler iki ayrı çekim motoru ve klasik Emsile metniyle karşılaştırılarak sınanmıştır.</div>`;
 }
+const BIZE_YAZIN = "https://docs.google.com/forms/d/e/1FAIpQLSeKX5NBeBaiudzAsx7XNRmrNlDMBv82fJ-GYELKQKSLqEJMTQ/viewform?usp=pp_url&entry.929041082=" + encodeURIComponent("Emsile – Arapçanın İlk Basamağı");
 function sayfaDaha() {
   const top = Object.values(K.kutular).length;
   ANA.innerHTML = `<h1>Daha</h1>
@@ -609,6 +610,9 @@ function sayfaDaha() {
       <a class="kutu-link" href="#/hatalar"><span class="ikon">📌</span><b>Hatalarım</b><span class="soluk kucuk">${hatalar().length} öğe</span></a>
       <a class="kutu-link" href="#/nasil"><span class="ikon">🧭</span><b>Nasıl çalışmalıyım?</b><span class="soluk kucuk">Yöntem</span></a>
     </div>
+    <div class="kart"><h3>✉️ Bize Yazın</h3>
+      <p>Bir hata gördünüz mü, bir öneriniz mi var? Bize yazın; cevap almak isterseniz e-posta adresinizi bırakabilirsiniz. <span class="soluk">(İnternet bağlantısı gerekir.)</span></p>
+      <p><a class="dug kucuk" href="${BIZE_YAZIN}" target="_blank" rel="noopener">✉️ Bize Yazın</a></p></div>
     ${location.protocol.startsWith("http") ? kurulumKarti() : ""}
     <div class="kart"><h3>Ayarlar</h3>
       <p>Ses hızı: <span id="hiz">${[0.75, 1, 1.25].map(x => `<button class="cip ${K.ayar.hiz === x ? "secili" : ""}" data-v="${x}">${x === 1 ? "Normal" : x < 1 ? "Yavaş" : "Hızlı"}</button>`).join("")}</span></p>

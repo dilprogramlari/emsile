@@ -1,6 +1,6 @@
-const SURUM = "emsile-202612060151";
+const SURUM = "emsile-202612070045";
 const SES = "emsile-ses-2"; // sesler değişince artırın; telefonlardaki eski sesler silinir
-const KABUK = ["./", "index.html", "stil.css?v=202612060151", "uygulama.js?v=202612060151", "veri.js?v=202612060151", "ses_zaman.js?v=202612060151", "fontlar/Amiri-Arapca.woff2", "fontlar/Amiri-Arapca-Kalin.woff2", "ikon.svg", "ikon-180.png", "ikon-192.png", "ikon-512.png", "manifest.webmanifest"];
+const KABUK = ["./", "index.html", "stil.css?v=202612070045", "uygulama.js?v=202612070045", "veri.js?v=202612070045", "ses_zaman.js?v=202612070045", "fontlar/Amiri-Arapca.woff2", "fontlar/Amiri-Arapca-Kalin.woff2", "ikon.svg", "ikon-180.png", "ikon-192.png", "ikon-512.png", "manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(SURUM).then(c => Promise.allSettled(KABUK.map(u => c.add(u))))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith("emsile-") && x !== SURUM && x !== SES).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
